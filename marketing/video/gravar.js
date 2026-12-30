@@ -4,7 +4,7 @@ const { chromium } = require('playwright');
 const { spawn } = require('child_process');
 const path = require('path');
 
-const [src, out, dur, w, h] = process.argv.slice(2);
+const [src, out, dur, w, h, ini = '0'] = process.argv.slice(2);  // ini: segundo inicial (opcional)
 const FPS = 30;
 (async () => {
   const [file, query] = src.split('?');
@@ -18,7 +18,7 @@ const FPS = 30;
   await pg.waitForTimeout(500);
   const n = Math.round(FPS * +dur);
   for (let i = 0; i < n; i++) {
-    await pg.evaluate(t => window.renderAt(t), i / FPS);
+    await pg.evaluate(t => window.renderAt(t), +ini + i / FPS);
     const img = await pg.screenshot({ type: 'jpeg', quality: 92 });
     if (!ff.stdin.write(img)) await new Promise(r => ff.stdin.once('drain', r));
   }

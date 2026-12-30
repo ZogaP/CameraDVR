@@ -7,7 +7,7 @@ Animação no visual da Mirod, gerada a partir de um HTML (`cameradvr.html`), se
 
 ```bash
 cd marketing/video
-npm i --no-save @fontsource-variable/geist @fontsource/geist-mono
+npm i --no-save @fontsource-variable/geist @fontsource/geist-mono @fontsource/chakra-petch
 node gravar.js "cameradvr.html?f=v" cameradvr-reels.mp4 18 1080 1920
 node gravar.js "cameradvr.html?f=h" cameradvr-video.mp4 18 1920 1080
 ```

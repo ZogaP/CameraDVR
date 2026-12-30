@@ -1,4 +1,5 @@
 <!doctype html><meta charset="utf-8"><style>
+@font-face{font-family:CP;font-weight:700;src:url(../node_modules/@fontsource/chakra-petch/files/chakra-petch-latin-700-normal.woff2)}@font-face{font-family:CP;font-weight:600;src:url(../node_modules/@fontsource/chakra-petch/files/chakra-petch-latin-600-normal.woff2)}
 @font-face{font-family:G;font-weight:100 900;src:url(../node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2)}
 *{margin:0;box-sizing:border-box}body{background:#08080A;color:#F4F4F6;font-family:G;overflow:hidden;position:relative}
 .dots{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.10) 1.6px,transparent 1.6px);background-size:40px 40px;-webkit-mask-image:radial-gradient(80% 60% at 50% 45%,#000 20%,transparent 100%)}
@@ -8,7 +9,10 @@
 .n{display:inline-block;font-size:.42em;letter-spacing:.02em;color:#C9BEFF;border:2px solid rgba(149,128,255,.5);background:rgba(91,61,245,.15);border-radius:999px;padding:.25em .8em;margin-bottom:.45em;font-weight:560}
 .s{position:absolute;left:0;right:0;text-align:center;color:rgba(244,244,246,.62);font-weight:450}
 .box{position:absolute;border-radius:6px;border:2px solid rgba(255,255,255,.12);box-shadow:0 30px 120px rgba(91,61,245,.35)}
-</style><body><div class=dots></div><div class=glow id=g></div><div class=t id=t></div><div class=s id=s></div><div class=box id=b></div>
+.mf5{display:flex;align-items:center;gap:.42em;color:#F2F5EC}.mf5 svg{width:1.55em;height:1.55em;display:block}.mf5 .mt{display:flex;flex-direction:column;gap:.14em}
+.mf5 b{font-family:CP;font-weight:700;font-size:1em;line-height:.8}.mf5 b i{color:#A6CE39;font-style:normal}.mf5 small{font-family:CP;font-weight:600;font-size:.32em;letter-spacing:.5em}
+#co{position:absolute;display:flex;align-items:center;gap:22px;opacity:.95}#co .sep{color:rgba(244,244,246,.4);font-size:26px}
+</style><body><div class=dots></div><div class=glow id=g></div><div class=t id=t></div><div class=s id=s></div><div class=box id=b></div><div id=co><span style='font-size:40px'><span class="mf5"><svg viewBox="4 4 112 112"><path d="M101.57 36 A48 48 0 1 1 76.42 14.89" fill="none" stroke="#A6CE39" stroke-width="11"/><circle cx="90.85" cy="23.23" r="6.5" fill="#A6CE39"/><circle cx="60" cy="60" r="22" fill="#A6CE39"/><circle cx="52" cy="52" r="6" fill="#0B0D0A"/></svg><span class="mt"><b>MF<i>5</i></b><small>INFO SEG</small></span></span></span><span class=sep>×</span><svg style="width:150px;display:block" viewBox="0 0 394 80" fill="#9580FF"><path fill-rule="evenodd" d="M0 80V26C0 11.6 11.6 0 26 0s26 11.6 26 26v28c0 5 3 8 7 8s7-3 7-8V26C66 11.6 77.6 0 92 0s26 11.6 26 26v54H98V26c0-5-2-8-6-8s-7 3-7 8v28c0 15-11 26-26 26S33 69 33 54V26c0-5-3-8-7-8s-7 3-7 8v54Z"/><path fill-rule="evenodd" d="M120 0h47v17h-13v46h13v17h-47V63h13V17h-13z"/><path fill-rule="evenodd" d="M169 0h39c23 0 36 12 36 30 0 12-6 21-16 26 6 10 11 8 18 8v16h-13c-12 0-18-7-29-24h-15v24h-20zm20 17v23h17c11 0 17-4 17-12s-6-11-17-11z"/><path fill-rule="evenodd" d="M284 0a40 40 0 1 1 0 80 40 40 0 0 1 0-80m0 18a22 22 0 1 0 0 44 22 22 0 0 0 0-44"/><path fill-rule="evenodd" d="M326 0h28c24 0 40 16 40 40s-16 40-40 40h-28zm20 18v44h8c13 0 21-8 21-22s-8-22-21-22z"/></svg></div>
 <script>
 const q=new URLSearchParams(location.search), V=q.get('f')==='v'; document.body.style.width=(V?1080:1920)+'px';document.body.style.height=(V?1920:1080)+'px';
 t.innerHTML='<span class=n>'+q.get('n')+'</span><br>'+q.get('t'); s.textContent=q.get('s');
@@ -16,4 +20,5 @@ const [bx,by,bw,bh]=q.get('b').split(',').map(Number); Object.assign(b.style,{le
 Object.assign(g.style,V?{left:'90px',top:'600px',width:'900px',height:'900px'}:{left:'510px',top:'200px',width:'900px',height:'800px'});
 Object.assign(t.style,V?{top:'150px',fontSize:'76px',padding:'0 70px'}:{top:'40px',fontSize:'60px'});
 Object.assign(s.style,V?{top:(by+bh+40)+'px',fontSize:'36px',padding:'0 80px'}:{top:(by+bh+22)+'px',fontSize:'30px'});
+Object.assign(co.style,V?{left:'50%',top:'1440px',transform:'translateX(-50%)'}:{right:'40px',top:'38px'});
 </script>

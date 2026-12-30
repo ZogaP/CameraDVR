@@ -4,6 +4,8 @@
      ?f=v -> Reels 1080x1920 | ?f=h -> vídeo normal 1920x1080. Tudo é desenhado por renderAt(t). -->
 <style>
 @font-face{font-family:'G';font-weight:100 900;src:url(node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2)}
+@font-face{font-family:'CP';font-weight:700;src:url(node_modules/@fontsource/chakra-petch/files/chakra-petch-latin-700-normal.woff2)}
+@font-face{font-family:'CP';font-weight:600;src:url(node_modules/@fontsource/chakra-petch/files/chakra-petch-latin-600-normal.woff2)}
 @font-face{font-family:'GM';font-weight:500;src:url(node_modules/@fontsource/geist-mono/files/geist-mono-latin-500-normal.woff2)}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{overflow:hidden;background:#08080A;font-family:'G',sans-serif;color:#F4F4F6}
@@ -54,6 +56,13 @@ body.v,.v #st{width:1080px;height:1920px} body.h,.h #st{width:1920px;height:1080
 .row .us{margin-left:auto;font-family:'GM';padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.06);color:rgba(244,244,246,.75)}
 
 
+/* logo da MF5 Info Seg (igual ao cabeçalho do site da MF5) */
+.mf5{display:flex;align-items:center;gap:.42em;color:#F2F5EC}
+.mf5 svg{width:1.55em;height:1.55em;display:block}
+.mf5 .mt{display:flex;flex-direction:column;gap:.14em}
+.mf5 b{font-family:'CP';font-weight:700;font-size:1em;line-height:.8}.mf5 b i{color:#A6CE39;font-style:normal}
+.mf5 small{font-family:'CP';font-weight:600;font-size:.32em;letter-spacing:.5em}
+.duo{display:flex;align-items:center;gap:44px}.duo .sep{color:rgba(244,244,246,.4);font-size:40px;font-weight:300}
 /* CTA */
 .btn{border-radius:999px;background:#5B3DF5;font-weight:620;display:flex;align-items:center;gap:22px;box-shadow:0 20px 80px rgba(91,61,245,.45)}
 
@@ -161,9 +170,9 @@ body.v,.v #st{width:1080px;height:1920px} body.h,.h #st{width:1920px;height:1080
 
   <!-- 6. CTA -->
   <div class="a h1" id="ctaT">Quer isso <span class="shine">na sua empresa?</span></div>
-  <div class="a center" id="ctaB"><div class="btn"><svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8.5 8.5 0 0 1-12.4 7.5L3 21l1.5-5.4A8.5 8.5 0 1 1 21 12z"/></svg>Chama no direct</div></div>
-  <div class="a center mut" id="ctaH">@mirodtech</div>
-  <div class="a center" id="ctaL"><svg style="width:300px;display:block" viewBox="0 0 394 80" class="logoSm"></svg></div>
+  <div class="a center" id="ctaB"><div class="btn"><svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8.5 8.5 0 0 1-12.4 7.5L3 21l1.5-5.4A8.5 8.5 0 1 1 21 12z"/></svg>(21) 98770-5422</div></div>
+  <div class="a center mut" id="ctaH">Chama no WhatsApp da MF5</div>
+  <div class="a center" id="ctaL"><div class="duo"><span style="font-size:72px"><span class="mf5"><svg viewBox="4 4 112 112"><path d="M101.57 36 A48 48 0 1 1 76.42 14.89" fill="none" stroke="#A6CE39" stroke-width="11"/><circle cx="90.85" cy="23.23" r="6.5" fill="#A6CE39"/><circle cx="60" cy="60" r="22" fill="#A6CE39"/><circle cx="52" cy="52" r="6" fill="#0B0D0A"/></svg><span class="mt"><b>MF<i>5</i></b><small>INFO SEG</small></span></span></span><span class="sep">×</span><svg style="width:250px;display:block" viewBox="0 0 394 80" class="logoSm"></svg></div></div>
 </div>
 <script>
 const F = new URLSearchParams(location.search).get('f') === 'h' ? 'h' : 'v';
