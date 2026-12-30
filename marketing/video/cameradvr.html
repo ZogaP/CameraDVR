@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<!-- Vídeo de apresentação do CameraDVR no visual da Mirod.
+     ?f=v -> Reels 1080x1920 | ?f=h -> vídeo normal 1920x1080. Tudo é desenhado por renderAt(t). -->
+<style>
+@font-face{font-family:'G';font-weight:100 900;src:url(node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2)}
+@font-face{font-family:'GM';font-weight:500;src:url(node_modules/@fontsource/geist-mono/files/geist-mono-latin-500-normal.woff2)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow:hidden;background:#08080A;font-family:'G',sans-serif;color:#F4F4F6}
+body.v,.v #st{width:1080px;height:1920px} body.h,.h #st{width:1920px;height:1080px}
+#st{position:relative;overflow:hidden}
+.dots{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.10) 1.6px,transparent 1.6px);background-size:40px 40px;-webkit-mask-image:radial-gradient(80% 60% at 50% 45%,#000 20%,transparent 100%)}
+.glow{position:absolute;border-radius:50%;filter:blur(150px);background:radial-gradient(closest-side,rgba(91,61,245,.65),transparent)}
+.a{position:absolute;will-change:transform,opacity;opacity:0}
+.h1{font-weight:620;letter-spacing:-.045em;line-height:1.02}
+.shine{background:linear-gradient(100deg,#F4F4F6 10%,#C9BEFF 45%,#9580FF 80%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.card{background:#111114;border:2px solid rgba(255,255,255,.09);border-radius:36px}
+.mut{color:rgba(244,244,246,.62)}
+.mono{font-family:'GM',monospace}
+.center{left:0;right:0;display:flex;justify-content:center;text-align:center}
+
+/* cena 2: dores */
+.pain{display:flex;align-items:center;gap:30px;font-weight:560;letter-spacing:-.02em}
+.x{border-radius:50%;background:rgba(255,90,90,.12);border:2px solid rgba(255,110,110,.4);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+
+/* cena 3: produto */
+.camic{border-radius:26%;display:grid;place-items:center;background:linear-gradient(140deg,#5B3DF5,#9580FF 70%,#C9BEFF);box-shadow:0 0 120px rgba(91,61,245,.6)}
+
+/* cena 4: DVR */
+.mon{padding:16px;border-radius:30px;background:#0d0d10;border:2px solid rgba(255,255,255,.12)}
+.monbar{display:flex;align-items:center;justify-content:space-between;padding:4px 8px 14px;font-family:'GM';font-size:20px;color:rgba(244,244,246,.55)}
+.rec{display:inline-flex;align-items:center;gap:10px;color:#ff6b6b}
+.rec i{width:14px;height:14px;border-radius:50%;background:#ff3b30}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{position:relative;aspect-ratio:16/10;border-radius:12px;overflow:hidden;background:#15171c}
+.tile .tl{position:absolute;left:10px;top:10px;font-family:'GM';font-size:15px;padding:4px 8px;border-radius:6px;background:rgba(0,0,0,.55);color:rgba(255,255,255,.85);z-index:3}
+.tile .ts{position:absolute;right:10px;bottom:8px;font-family:'GM';font-size:14px;color:rgba(255,255,255,.75);z-index:3}
+.cctv{position:absolute;inset:0;filter:saturate(.25) brightness(.9)}
+.cctv::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 2px,transparent 2px 4px)}
+.hl{position:absolute;inset:0;border:4px solid #9580FF;border-radius:12px;box-shadow:inset 0 0 30px rgba(149,128,255,.5);z-index:4;opacity:0}
+.pcwall{position:absolute;inset:0;background:linear-gradient(135deg,#1a2346,#2c1f5c)}
+.win{position:absolute;left:9%;right:9%;top:13%;bottom:13%;background:#f3f4f7;border-radius:6px;overflow:hidden}
+.win .tb{height:16%;background:#dfe3ea;display:flex;align-items:center;padding-left:8px;font-size:11px;color:#333;font-weight:600}
+.win .rw{height:9%;margin:0 6px;border-bottom:1px solid #d8dbe2;display:flex;gap:6px;align-items:center}
+.win .rw b{display:block;height:5px;border-radius:3px;background:#b9bfcc}
+.cur{position:absolute;width:22px;height:22px;z-index:5}
+.rip{position:absolute;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;border:3px solid #9580FF;z-index:5;opacity:0}
+
+/* cena 5: cliques */
+.row{display:flex;align-items:center;gap:24px;padding:24px 28px}
+.row .ic{width:62px;height:62px;border-radius:18px;background:rgba(149,128,255,.15);border:2px solid rgba(149,128,255,.35);display:grid;place-items:center;flex-shrink:0}
+.row .tm{font-family:'GM';color:#B3A2FF}
+.row .ev{font-weight:620;letter-spacing:-.02em}
+.row .us{margin-left:auto;font-family:'GM';padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.06);color:rgba(244,244,246,.75)}
+
+
+/* CTA */
+.btn{border-radius:999px;background:#5B3DF5;font-weight:620;display:flex;align-items:center;gap:22px;box-shadow:0 20px 80px rgba(91,61,245,.45)}
+
+/* ---------- Reels 1080x1920 (nada abaixo de y=1520) ---------- */
+.v #hook{left:90px;right:90px;top:620px;font-size:112px}
+.v #painT{left:90px;right:90px;top:300px;font-size:78px}
+.v .pain{left:90px;right:90px;padding:36px 42px;font-size:48px}
+.v .x{width:68px;height:68px}
+.v #p1{top:720px}.v #p2{top:900px}.v #p3{top:1080px}
+.v #camic{top:500px}.v .camic{width:230px;height:230px}
+.v #prod{top:800px;font-size:172px}
+.v #prodSub{top:1020px;font-size:62px}
+.v #por{top:1180px}
+.v #dvrT{left:90px;right:90px;top:250px;font-size:78px}
+.v #dvr{left:90px;width:900px;top:540px}
+.v #dvrSub{top:1250px;font-size:40px}
+.v #clkT{left:90px;right:90px;top:260px;font-size:100px}
+.v #clkSub{left:90px;top:500px;font-size:40px}
+.v .row{left:90px;width:900px}.v .row .ic{} .v .row .tm{font-size:28px}.v .row .ev{font-size:36px}.v .row .sb{font-size:27px}.v .row .us{font-size:24px}
+.v #r1{top:640px}.v #r2{top:800px}.v #r3{top:960px}.v #r4{top:1120px}
+.v #ctaT{left:90px;right:90px;top:520px;font-size:112px}
+.v #ctaB{top:960px}.v .btn{height:140px;padding:0 64px;font-size:50px}
+.v #ctaH{top:1150px;font-size:46px}
+.v #ctaL{top:1270px}
+
+/* ---------- Vídeo normal 1920x1080 ---------- */
+.h #hook{left:200px;right:200px;top:330px;font-size:108px;text-align:center}
+.h #painT{left:130px;width:840px;top:340px;font-size:68px}
+.h .pain{left:1010px;width:790px;padding:32px 38px;font-size:44px}
+.h .x{width:62px;height:62px}
+.h #p1{top:280px}.h #p2{top:460px}.h #p3{top:640px}
+.h #camic{top:130px}.h .camic{width:190px;height:190px}
+.h #prod{top:380px;font-size:180px}
+.h #prodSub{top:610px;font-size:58px}
+.h #por{top:760px}
+.h #dvrT{left:130px;width:720px;top:340px;font-size:72px}
+.h #dvrSub{left:130px;width:680px;top:590px;font-size:36px}
+.h #dvr{left:900px;width:900px;top:180px}
+.h #clkT{left:130px;width:700px;top:350px;font-size:96px}
+.h #clkSub{left:130px;top:590px;font-size:36px}
+.h .row{left:900px;width:900px}.h .row .tm{font-size:26px}.h .row .ev{font-size:34px}.h .row .sb{font-size:25px}.h .row .us{font-size:22px}
+.h #r1{top:210px}.h #r2{top:370px}.h #r3{top:530px}.h #r4{top:690px}
+.h #ctaT{left:200px;right:200px;top:250px;font-size:108px;text-align:center}
+.h #ctaB{top:560px}.h .btn{height:130px;padding:0 60px;font-size:46px}
+.h #ctaH{top:740px;font-size:42px}
+.h #ctaL{top:840px}
+</style></head><body>
+<div id="st">
+  <div class="dots"></div>
+  <div class="glow" id="g1"></div>
+
+  <!-- 1. gancho -->
+  <div class="a h1" id="hook">Você sabe o que acontece no computador <span class="shine">da sua empresa?</span></div>
+
+  <!-- 2. dor -->
+  <div class="a h1" id="painT">A câmera mostra a loja.<br><span class="shine">Mas não mostra a tela.</span></div>
+  <div class="a card pain" id="p1"><div class="x">?</div>Horas fora do trabalho</div>
+  <div class="a card pain" id="p2"><div class="x">?</div>Arquivo apagado do nada</div>
+  <div class="a card pain" id="p3"><div class="x">?</div>Erro que ninguém explica</div>
+
+  <!-- 3. produto -->
+  <div class="a center" id="camic"><div class="camic"><svg width="56%" viewBox="0 0 32 32"><rect x="2" y="8" width="20" height="16" rx="4" fill="#fff"/><path d="M22 14l8-5v14l-8-5z" fill="#fff"/><circle cx="12" cy="16" r="4" fill="#5B3DF5"/></svg></div></div>
+  <div class="a center h1" id="prod"><span>Camera<span class="shine">DVR</span></span></div>
+  <div class="a center h1" id="prodSub"><span>Seu computador vira <span class="shine">uma câmera.</span></span></div>
+  <div class="a center" id="por"><span style="display:flex;align-items:center;gap:18px;font-size:34px" class="mut">por <svg style="width:190px;display:block" viewBox="0 0 394 80" class="logoSm"></svg></span></div>
+
+  <!-- 4. DVR -->
+  <div class="a h1" id="dvrT">Aparece no seu DVR, <span class="shine">junto com as câmeras.</span></div>
+  <div class="a mut" id="dvrSub"></div>
+  <div class="a mon" id="dvr">
+    <div class="monbar"><span>DVR · 4 CANAIS</span><span class="rec"><i id="recDot"></i>REC</span></div>
+    <div class="grid">
+      <div class="tile"><span class="tl">CAM 01 · ENTRADA</span><span class="ts"></span>
+        <div class="cctv" style="background:linear-gradient(#2a2f38 0 62%,#1c1f25 62%)"><div style="position:absolute;left:38%;width:24%;top:18%;bottom:38%;background:#3d434f;border:3px solid #4b5260"></div><div style="position:absolute;left:52%;top:40%;width:6px;height:6px;border-radius:50%;background:#8a909c"></div></div></div>
+      <div class="tile"><span class="tl">CAM 02 · CAIXA</span><span class="ts"></span>
+        <div class="cctv" style="background:linear-gradient(#262a32,#1a1d22)"><div style="position:absolute;left:8%;right:8%;bottom:0;height:38%;background:#3a3f49;border-top:4px solid #4d535f"></div><div style="position:absolute;left:58%;width:18%;bottom:38%;height:20%;background:#4a505b;border-radius:4px 4px 0 0"></div><div style="position:absolute;left:22%;width:12%;bottom:38%;height:34%;border-radius:40% 40% 0 0;background:#30343c"></div></div></div>
+      <div class="tile"><span class="tl">CAM 03 · ESTOQUE</span><span class="ts"></span>
+        <div class="cctv" style="background:#23262d">
+          <div style="position:absolute;left:10%;right:10%;top:30%;height:4px;background:#4a505b"></div><div style="position:absolute;left:10%;right:10%;top:58%;height:4px;background:#4a505b"></div><div style="position:absolute;left:10%;right:10%;top:86%;height:4px;background:#4a505b"></div>
+          <div style="position:absolute;left:14%;top:12%;width:14%;height:18%;background:#3b414c"></div><div style="position:absolute;left:32%;top:16%;width:10%;height:14%;background:#363b45"></div><div style="position:absolute;left:60%;top:40%;width:16%;height:18%;background:#3b414c"></div><div style="position:absolute;left:20%;top:68%;width:20%;height:18%;background:#363b45"></div><div style="position:absolute;left:66%;top:70%;width:12%;height:16%;background:#3b414c"></div></div></div>
+      <div class="tile" id="pcTile"><span class="tl" style="background:rgba(91,61,245,.85);color:#fff">CAM 04 · PC FINANCEIRO</span><span class="ts"></span>
+        <div class="pcwall"></div>
+        <div class="win"><div class="tb">Fluxo de caixa.xlsx</div>
+          <div class="rw" style="margin-top:6px"><b style="width:22%;background:#7d8597"></b><b style="width:18%;background:#7d8597"></b><b style="width:16%;background:#7d8597"></b></div>
+          <div class="rw"><b style="width:22%"></b><b style="width:14%"></b><b style="width:18%"></b></div>
+          <div class="rw" id="selRow"><b style="width:22%"></b><b style="width:18%"></b><b style="width:12%"></b></div>
+          <div class="rw"><b style="width:22%"></b><b style="width:10%"></b><b style="width:16%"></b></div>
+          <div class="rw"><b style="width:22%"></b><b style="width:16%"></b><b style="width:14%"></b></div>
+          <div class="rw"><b style="width:22%"></b><b style="width:12%"></b><b style="width:18%"></b></div>
+        </div>
+        <svg class="cur" id="cur" viewBox="0 0 24 24"><path d="M4 2l16 10-7 1.5L9.5 21z" fill="#fff" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        <div class="rip" id="rip"></div>
+        <div class="hl" id="hl"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. cliques -->
+  <div class="a h1" id="clkT">Cada clique <span class="shine">registrado.</span></div>
+  <div class="a mut" id="clkSub">Programa, janela e horário.</div>
+  <div class="a card row" id="r1"><div class="ic"><svg width="30" viewBox="0 0 24 24"><path d="M5 3l14 9-6 1.4L10 20z" fill="#B3A2FF"/></svg></div><div><div class="ev">Clique <span class="tm">14:32</span></div><div class="sb mut">Excel · Fluxo de caixa</div></div><span class="us">carlos</span></div>
+  <div class="a card row" id="r2"><div class="ic"><svg width="30" viewBox="0 0 24 24" fill="none" stroke="#B3A2FF" stroke-width="2.4"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg></div><div><div class="ev">Troca de janela <span class="tm">14:33</span></div><div class="sb mut">Chrome · Sistema de pedidos</div></div><span class="us">carlos</span></div>
+  <div class="a card row" id="r3"><div class="ic"><svg width="30" viewBox="0 0 24 24"><path d="M5 3l14 9-6 1.4L10 20z" fill="#B3A2FF"/></svg></div><div><div class="ev">Clique <span class="tm">14:35</span></div><div class="sb mut">Outlook · Caixa de entrada</div></div><span class="us">ana</span></div>
+  <div class="a card row" id="r4"><div class="ic"><svg width="30" viewBox="0 0 24 24"><path d="M5 3l14 9-6 1.4L10 20z" fill="#B3A2FF"/></svg></div><div><div class="ev">Clique <span class="tm">14:36</span></div><div class="sb mut">Word · Proposta comercial</div></div><span class="us">julia</span></div>
+
+  <!-- 6. CTA -->
+  <div class="a h1" id="ctaT">Quer isso <span class="shine">na sua empresa?</span></div>
+  <div class="a center" id="ctaB"><div class="btn"><svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8.5 8.5 0 0 1-12.4 7.5L3 21l1.5-5.4A8.5 8.5 0 1 1 21 12z"/></svg>Chama no direct</div></div>
+  <div class="a center mut" id="ctaH">@mirodtech</div>
+  <div class="a center" id="ctaL"><svg style="width:300px;display:block" viewBox="0 0 394 80" class="logoSm"></svg></div>
+</div>
+<script>
+const F = new URLSearchParams(location.search).get('f') === 'h' ? 'h' : 'v';
+document.body.className = F;
+const V = F === 'v';
+const LP=["M0 80V26C0 11.6 11.6 0 26 0s26 11.6 26 26v28c0 5 3 8 7 8s7-3 7-8V26C66 11.6 77.6 0 92 0s26 11.6 26 26v54H98V26c0-5-2-8-6-8s-7 3-7 8v28c0 15-11 26-26 26S33 69 33 54V26c0-5-3-8-7-8s-7 3-7 8v54Z","M120 0h47v17h-13v46h13v17h-47V63h13V17h-13z","M169 0h39c23 0 36 12 36 30 0 12-6 21-16 26 6 10 11 8 18 8v16h-13c-12 0-18-7-29-24h-15v24h-20zm20 17v23h17c11 0 17-4 17-12s-6-11-17-11z","M284 0a40 40 0 1 1 0 80 40 40 0 0 1 0-80m0 18a22 22 0 1 0 0 44 22 22 0 0 0 0-44","M326 0h28c24 0 40 16 40 40s-16 40-40 40h-28zm20 18v44h8c13 0 21-8 21-22s-8-22-21-22z"];
+document.querySelectorAll('.logoSm').forEach(s => s.innerHTML = LP.map(d => `<path fill-rule="evenodd" fill="#9580FF" d="${d}"/>`).join(''));
+document.querySelectorAll('.x').forEach(x => x.innerHTML = '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#FF8A8A" stroke-width="2.6" stroke-linecap="round"><path d="M9.2 9a3 3 0 1 1 4.2 2.8c-.9.4-1.4 1.1-1.4 2v.6M12 18v.01"/></svg>');
+document.getElementById('dvrSub').textContent = 'Entra como mais uma câmera, sem trocar nada.';
+const g = document.getElementById('g1');
+Object.assign(g.style, V ? {left:'90px',top:'520px',width:'900px',height:'900px'} : {left:'510px',top:'90px',width:'900px',height:'900px'});
+if (V) Object.assign(document.getElementById('dvrSub').style, {left:'0',right:'0',textAlign:'center'});
+
+const $ = id => document.getElementById(id);
+const cl = (x,a=0,b=1) => Math.min(b,Math.max(a,x));
+const eo = x => 1-Math.pow(1-cl(x),3), eio = x => { x=cl(x); return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2 };
+function env(t,a,b,d=.45,d2=.35){ return Math.min(eo((t-a)/d), 1-eio((t-b)/d2)) }
+function set(id,o,y=0,s=1,x=0,blur=0){ const e=$(id); e.style.opacity=o; e.style.transform=`translate(${x}px,${y}px) scale(${s})`; e.style.filter=blur?`blur(${blur}px)`:'none' }
+const pad = n => String(n).padStart(2,'0');
+
+// Linha do tempo (s). Duração total: 18s.
+const S = { hook:[.1,2.3], pain:[2.5,5.3], prod:[5.5,8.0], dvr:[8.2,11.7], clk:[11.9,14.6], cta:14.8 };
+
+window.renderAt = function(t){
+  g.style.transform = `translate(${Math.sin(t*.6)*80}px,${Math.cos(t*.45)*60}px) scale(${1+.08*Math.sin(t*.8)})`;
+  let o;
+  // 1 gancho
+  o = env(t,...S.hook); set('hook',o,(1-eo((t-S.hook[0])/.6))*80,1,0,(1-o)*14);
+  // 2 dor
+  o = env(t,...S.pain); set('painT',o,(1-eo((t-S.pain[0])/.5))*60,1,0,(1-o)*10);
+  ['p1','p2','p3'].forEach((id,i)=>{ const a=S.pain[0]+.5+i*.4; set(id,env(t,a,S.pain[1],.4),0,1,(1-eo((t-a)/.45))*(V?-160:160)) });
+  // 3 produto (cena forte)
+  const pa = S.prod[0], pb = S.prod[1];
+  o = env(t,pa,pb,.5); set('camic',o,(1-eo((t-pa)/.6))*-50,.6+.4*eo((t-pa)/.55)+.03*Math.sin(t*3)*(t>pa+.6?1:0));
+  o = env(t,pa+.25,pb,.5); set('prod',o,(1-eo((t-pa-.25)/.6))*60,.94+.06*eo((t-pa-.25)/1.8),0,(1-o)*16);
+  o = env(t,pa+.75,pb); set('prodSub',o,(1-eo((t-pa-.75)/.5))*40);
+  o = env(t,pa+1.1,pb); set('por',o,(1-eo((t-pa-1.1)/.5))*30);
+  // 4 DVR
+  const da = S.dvr[0], db = S.dvr[1];
+  o = env(t,da,db); set('dvrT',o,(1-eo((t-da)/.5))*50);
+  o = env(t,da+.35,db,.6); set('dvr',o,(1-eo((t-da-.35)/.7))*110,.95+.05*eo((t-da-.35)/.7));
+  o = env(t,da+.9,db); set('dvrSub',o,(1-eo((t-da-.9)/.5))*30);
+  $('recDot').style.opacity = Math.sin(t*6) > 0 ? 1 : .2;
+  const sec = 7 + Math.floor(t), ts = `30/12/2026 14:32:${pad(sec % 60)}`;
+  document.querySelectorAll('.ts').forEach(e => e.textContent = ts);
+  const hp = eo((t-da-1.4)/.5) * (1-eio((t-db)/.3));
+  $('hl').style.opacity = hp; $('pcTile').style.transform = `scale(${1+.04*hp})`; $('pcTile').style.zIndex = hp > 0 ? 2 : 1;
+  // cursor dentro da tela do PC: vai até a linha e clica
+  const tile = $('pcTile'), W = tile.clientWidth, H = tile.clientHeight;
+  const m = eio((t-da-1.6)/1.0);
+  const cx = W*(.75 - .38*m), cy = H*(.75 - .27*m);
+  $('cur').style.left = cx+'px'; $('cur').style.top = cy+'px';
+  const ck = t - (da+2.75);
+  $('rip').style.left = (cx+4)+'px'; $('rip').style.top = (cy+4)+'px';
+  $('rip').style.opacity = ck>0 && ck<.6 ? 1-ck/.6 : 0; $('rip').style.transform = `scale(${ck>0?.4+ck*2:0})`;
+  $('selRow').style.background = ck > 0 ? 'rgba(91,61,245,.25)' : 'transparent';
+  // 5 cliques
+  const ca = S.clk[0], cb = S.clk[1];
+  o = env(t,ca,cb); set('clkT',o,(1-eo((t-ca)/.5))*50);
+  o = env(t,ca+.3,cb); set('clkSub',o,(1-eo((t-ca-.3)/.5))*30);
+  ['r1','r2','r3','r4'].forEach((id,i)=>{ const a=ca+.5+i*.35; set(id,env(t,a,cb,.4),(1-eo((t-a)/.45))*60) });
+  // 6 CTA
+  const c = S.cta;
+  o = eo((t-c)/.5); set('ctaT',t<c?0:o,(1-o)*60,1,0,(1-o)*10);
+  o = eo((t-c-.5)/.5); set('ctaB',t<c+.5?0:o,(1-o)*50,.9+.1*o+(t>c+1.2?.03*Math.sin((t-c-1.2)*4):0));
+  o = eo((t-c-.9)/.5); set('ctaH',t<c+.9?0:o,(1-o)*30);
+  o = eo((t-c-1.2)/.6); set('ctaL',t<c+1.2?0:o,(1-o)*30);
+};
+renderAt(0);
+</script></body></html>

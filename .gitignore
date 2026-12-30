@@ -11,3 +11,7 @@ agent/bin/
 agent/build/tmp/
 agent/dist/
 agent/*.spec
+# Vídeos de divulgação: fontes instaladas com npm e MP4 gerados
+marketing/video/node_modules/
+marketing/video/package*.json
+*.mp4
