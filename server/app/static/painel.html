@@ -33,7 +33,9 @@
   .grid { display:grid; gap:16px; }
   .kpis { grid-template-columns:repeat(4, 1fr); margin-bottom:16px; }
   .two { grid-template-columns:1.4fr 1fr; margin:16px 0; }
+  .grid > * { min-width:0; }  /* tabelas largas rolam dentro do card em vez de alargar a página */
   @media (max-width:900px) { .kpis { grid-template-columns:repeat(2, 1fr); } .two { grid-template-columns:1fr; } }
+  @media (max-width:520px) { main { padding:14px 10px 40px; } .sub-head .info { min-width:0; } .login input { min-width:0; } }
   .kpi .label { color:var(--muted); font-size:12px; font-weight:500; text-transform:uppercase; letter-spacing:.03em; }
   .kpi .value { font-size:24px; font-weight:700; margin-top:4px; }
   .kpi .sub { color:var(--muted); font-size:12px; margin-top:2px; }

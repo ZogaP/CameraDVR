@@ -1,0 +1,10 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>Fluxo de caixa</title>
+<style>body{margin:0;font:14px Segoe UI,Arial,sans-serif;background:#fff;color:#222}
+.top{background:#217346;color:#fff;padding:10px 16px;font-weight:600}.rib{background:#f3f3f3;border-bottom:1px solid #ddd;padding:8px 16px;color:#444}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid #e1e1e1;padding:8px 10px;text-align:left}th{background:#f7f7f7;font-weight:600;color:#555}
+td.n{text-align:right;font-variant-numeric:tabular-nums}td.sel{outline:2px solid #217346;outline-offset:-2px;background:#e8f3ec}</style>
+<div class="top">Fluxo de caixa dezembro.xlsx</div><div class="rib">Página Inicial &nbsp; Inserir &nbsp; Fórmulas &nbsp; Dados &nbsp; Revisão</div>
+<table id="t"><tr><th>Data</th><th>Descrição</th><th>Categoria</th><th>Entrada</th><th>Saída</th></tr></table>
+<script>const r=[["02/12","Venda balcão","Vendas","1.850,00",""],["03/12","Fornecedor Alfa","Compras","","920,40"],["05/12","Aluguel","Fixo","","3.200,00"],["08/12","Venda online","Vendas","2.340,90",""],["10/12","Energia","Fixo","","612,15"],["12/12","Venda balcão","Vendas","1.120,00",""],["15/12","Folha","Pessoal","","8.450,00"],["18/12","Venda online","Vendas","3.015,30",""],["20/12","Internet","Fixo","","189,90"],["22/12","Fornecedor Beta","Compras","","1.430,00"],["26/12","Venda balcão","Vendas","2.760,00",""],["29/12","Manutenção","Serviços","","350,00"]];
+t.innerHTML+=r.map(x=>`<tr>${x.map((v,i)=>`<td class="${i>2?'n':''}">${v}</td>`).join('')}</tr>`).join('');
+document.querySelectorAll('td').forEach(c=>c.onclick=()=>{document.querySelectorAll('.sel').forEach(e=>e.classList.remove('sel'));c.classList.add('sel')});</script>

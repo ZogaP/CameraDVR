@@ -1,0 +1,19 @@
+<!doctype html><meta charset="utf-8"><style>
+@font-face{font-family:G;font-weight:100 900;src:url(../node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2)}
+*{margin:0;box-sizing:border-box}body{background:#08080A;color:#F4F4F6;font-family:G;overflow:hidden;position:relative}
+.dots{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.10) 1.6px,transparent 1.6px);background-size:40px 40px;-webkit-mask-image:radial-gradient(80% 60% at 50% 45%,#000 20%,transparent 100%)}
+.glow{position:absolute;border-radius:50%;filter:blur(150px);background:radial-gradient(closest-side,rgba(91,61,245,.6),transparent)}
+.t{position:absolute;left:0;right:0;text-align:center;font-weight:620;letter-spacing:-.04em;line-height:1.05}
+.shine{background:linear-gradient(100deg,#F4F4F6 10%,#C9BEFF 45%,#9580FF 80%);-webkit-background-clip:text;color:transparent}
+.n{display:inline-block;font-size:.42em;letter-spacing:.02em;color:#C9BEFF;border:2px solid rgba(149,128,255,.5);background:rgba(91,61,245,.15);border-radius:999px;padding:.25em .8em;margin-bottom:.45em;font-weight:560}
+.s{position:absolute;left:0;right:0;text-align:center;color:rgba(244,244,246,.62);font-weight:450}
+.box{position:absolute;border-radius:6px;border:2px solid rgba(255,255,255,.12);box-shadow:0 30px 120px rgba(91,61,245,.35)}
+</style><body><div class=dots></div><div class=glow id=g></div><div class=t id=t></div><div class=s id=s></div><div class=box id=b></div>
+<script>
+const q=new URLSearchParams(location.search), V=q.get('f')==='v'; document.body.style.width=(V?1080:1920)+'px';document.body.style.height=(V?1920:1080)+'px';
+t.innerHTML='<span class=n>'+q.get('n')+'</span><br>'+q.get('t'); s.textContent=q.get('s');
+const [bx,by,bw,bh]=q.get('b').split(',').map(Number); Object.assign(b.style,{left:bx-2+'px',top:by-2+'px',width:bw+4+'px',height:bh+4+'px'});
+Object.assign(g.style,V?{left:'90px',top:'600px',width:'900px',height:'900px'}:{left:'510px',top:'200px',width:'900px',height:'800px'});
+Object.assign(t.style,V?{top:'150px',fontSize:'76px',padding:'0 70px'}:{top:'40px',fontSize:'60px'});
+Object.assign(s.style,V?{top:(by+bh+40)+'px',fontSize:'36px',padding:'0 80px'}:{top:(by+bh+22)+'px',fontSize:'30px'});
+</script>
